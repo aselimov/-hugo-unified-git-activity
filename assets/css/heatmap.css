@@ -4,3 +4,7 @@
     --color-mid: #2E86C1;
     --color-high: #1A5276
 }
+
+#heatmap text {
+    font-family: inherit;
+}
