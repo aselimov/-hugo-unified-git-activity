@@ -44,7 +44,7 @@ export function render(weeks, counts) {
   const svg = document.createElementNS(svgNS, "svg");
 
   const svgWidth = weeks.length * SHIFT + 30;
-  const svgHeight = SHIFT * 7 + 20;
+  const svgHeight = SHIFT * 7;
   svg.setAttribute("viewBox", `0 0 ${svgWidth} ${svgHeight}`);
   svg.setAttribute("width", "100%");
 
