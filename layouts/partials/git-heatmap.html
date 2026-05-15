@@ -1,13 +1,22 @@
 {{ $js := resources.Get "js/build_heatmap.js" }}
 {{ $p := .Site.Params.heatmap }}
+{{ $swapColors := true }}
+{{ if isset $p "swap_colors" }}{{ $swapColors = $p.swap_colors }}{{ end }}
 
 <style>
 :root {
   --color-empty: {{ $p.color_empty_dark }};
+  {{ if $swapColors }}
   --color-l1: {{ $p.color_max }};
   --color-l2: {{ $p.color_high }};
   --color-l3: {{ $p.color_mid }};
   --color-l4: {{ $p.color_low }};
+  {{ else }}
+  --color-l1: {{ $p.color_low }};
+  --color-l2: {{ $p.color_mid }};
+  --color-l3: {{ $p.color_high }};
+  --color-l4: {{ $p.color_max }};
+  {{ end }}
 }
 @media (prefers-color-scheme: light) {
   :root {
